@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KULTIVA S.L. | Soluciones Agroecológicas y Asesoramiento Agrícola</title>
+  <meta name="description" content="Analizamos tu tierra, aseguramos tu futuro. Laboratorio de análisis agrícola, recogida de muestras a domicilio en Extremadura y asesoramiento técnico personalizado en Don Benito." />
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            kultiva: {
+              forest: '#1B4332',
+              leaf: '#40916C',
+              lime: '#A3E635',
+              limeHover: '#84CC16',
+              cream: '#F8F9FA',
+              mint: '#ECFDF5',
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -5px rgba(27, 67, 50, 0.08)',
+            'card': '0 4px 20px -2px rgba(27, 67, 50, 0.06)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom subtle animations and scrollbar */
+    body {
+      background-color: #F8F9FA;
+      color: #1E293B;
+    }
+    .hero-pattern {
+      background-color: #1B4332;
+      background-image: radial-gradient(rgba(163, 230, 53, 0.12) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-kultiva-lime selection:text-kultiva-forest overflow-x-hidden">
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-emerald-900/10 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo KULTIVA S.L. (SVG Personalizado) -->
+        <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-11 h-11 rounded-2xl bg-kultiva-forest flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+            <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Ondas / Anillos concéntricos de suelo/agua -->
+              <path d="M12 42C12 49.732 20.9543 56 32 56C43.0457 56 52 49.732 52 42" stroke="#A3E635" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M18 39C18 44.5228 24.268 49 32 49C39.732 49 46 44.5228 46 39" stroke="#40916C" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M24 36C24 39.3137 27.5817 42 32 42C36.4183 42 40 39.3137 40 36" stroke="#A3E635" stroke-width="3" stroke-linecap="round"/>
+              <!-- Tallo central -->
+              <path d="M32 37V18" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+              <!-- Hoja izquierda -->
+              <path d="M32 27C25 27 19 22 19 15C26 15 32 20 32 27Z" fill="#A3E635"/>
+              <!-- Hoja derecha -->
+              <path d="M32 22C39 22 45 17 45 10C38 10 32 15 32 22Z" fill="#40916C"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-xl tracking-tight text-kultiva-forest block leading-none">KULTIVA <span class="text-xs font-bold text-kultiva-leaf align-top">S.L.</span></span>
+            <span class="text-[11px] font-medium text-slate-500 tracking-wide block mt-0.5">Soluciones Agroecológicas</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-700">
+          <a href="#inicio" class="hover:text-kultiva-leaf transition-colors">Inicio</a>
+          <a href="#servicios" class="hover:text-kultiva-leaf transition-colors">Servicios</a>
+          <a href="#diferenciacion" class="hover:text-kultiva-leaf transition-colors">Ventaja Kultiva</a>
+          <a href="#plataforma" class="hover:text-kultiva-leaf transition-colors">Plataforma Clientes</a>
+          <a href="#instalaciones" class="hover:text-kultiva-leaf transition-colors">Instalaciones</a>
+          <a href="#contacto" class="hover:text-kultiva-leaf transition-colors">Contacto</a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="hidden sm:flex items-center gap-3">
+          <a href="#plataforma" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-kultiva-forest bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition-all">
+            <i data-lucide="flask-conical" class="w-4 h-4 text-kultiva-leaf"></i>
+            <span>Área Clientes</span>
+          </a>
+          <a href="#contacto" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-kultiva-forest bg-kultiva-lime hover:bg-kultiva-limeHover shadow-sm hover:shadow transition-all">
+            <span>Solicitar Análisis</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-xl text-kultiva-forest hover:bg-emerald-50 transition-colors">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+      <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-emerald-50 hover:text-kultiva-forest">Inicio</a>
+      <a href="#servicios" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-emerald-50 hover:text-kultiva-forest">Servicios de Laboratorio</a>
+      <a href="#diferenciacion" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-emerald-50 hover:text-kultiva-forest">¿Por qué Kultiva?</a>
+      <a href="#plataforma" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-emerald-50 hover:text-kultiva-forest">Plataforma Clientes & Presupuesto</a>
+      <a href="#instalaciones" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-emerald-50 hover:text-kultiva-forest">Instalaciones y Cobertura</a>
+      <a href="#contacto" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-emerald-50 hover:text-kultiva-forest">Contacto</a>
+      <div class="pt-3 grid grid-cols-1 gap-2.5">
+        <a href="#plataforma" class="mobile-link flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold text-kultiva-forest bg-emerald-50 border border-emerald-200">
+          <i data-lucide="search-check" class="w-4 h-4"></i> Consultar Estado de Muestra
+        </a>
+        <a href="#contacto" class="mobile-link flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold text-kultiva-forest bg-kultiva-lime">
+          <i data-lucide="truck" class="w-4 h-4"></i> Solicitar Recogida en Finca
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="inicio" class="hero-pattern pt-32 pb-20 lg:pt-40 lg:pb-28 relative overflow-hidden">
+    <!-- Decorative blurred blobs -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-kultiva-leaf/25 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 -left-24 w-80 h-80 bg-kultiva-lime/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Content -->
+        <div class="lg:col-span-7 text-white space-y-6">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-kultiva-lime text-xs sm:text-sm font-semibold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-kultiva-lime animate-pulse"></span>
+            Laboratorio Agroalimentario & Asesoramiento en Extremadura
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.12] tracking-tight">
+            Analizamos tu tierra, <span class="text-kultiva-lime">aseguramos tu futuro.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-emerald-100/90 max-w-2xl leading-relaxed">
+            En <strong class="text-white">KULTIVA S.L.</strong> combinamos rigor científico de laboratorio, recogida de muestras directamente en tu explotación agrícola y seguimiento agronómico continuo durante todo el año para maximizar la rentabilidad y sostenibilidad de tus cultivos.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <a href="#contacto" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-kultiva-lime hover:bg-kultiva-limeHover text-kultiva-forest font-display font-bold text-base shadow-lg shadow-black/20 transition-all transform hover:-translate-y-0.5">
+              <i data-lucide="truck" class="w-5 h-5"></i>
+              <span>Solicitar Recogida de Muestras</span>
+            </a>
+            <a href="#servicios" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold text-base transition-all">
+              <span>Explorar Servicios</span>
+              <i data-lucide="chevron-down" class="w-5 h-5"></i>
+            </a>
+          </div>
+
+          <!-- Key Trust Badges -->
+          <div class="pt-6 grid grid-cols-3 gap-4 border-t border-white/15 max-w-xl">
+            <div>
+              <p class="font-display font-extrabold text-2xl sm:text-3xl text-kultiva-lime">100%</p>
+              <p class="text-xs sm:text-sm text-emerald-100/80">Trazabilidad desde finca</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-2xl sm:text-3xl text-white">365 días</p>
+              <p class="text-xs sm:text-sm text-emerald-100/80">Seguimiento continuo</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-2xl sm:text-3xl text-kultiva-lime">205 m²</p>
+              <p class="text-xs sm:text-sm text-emerald-100/80">Laboratorio en Don Benito</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Card (Interactive Brand & Sample Summary Card) -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-emerald-900/10 animate-float">
+            <div class="flex items-center justify-between pb-5 border-b border-slate-100">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-50 flex items-center justify-center text-kultiva-leaf">
+                  <i data-lucide="microscope" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-kultiva-leaf">Diagnóstico Integral</span>
+                  <h2 class="font-display font-bold text-lg text-kultiva-forest">Unidad Móvil & Lab</h2>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-kultiva-lime/30 text-kultiva-forest text-xs font-bold">Extremadura</span>
+            </div>
+
+            <div class="py-5 space-y-4">
+              <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-kultiva-cream border border-slate-100">
+                <div class="w-9 h-9 rounded-xl bg-kultiva-forest text-kultiva-lime flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="map-pin" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-sm text-slate-900">Recogida Directa en Explotación</h3>
+                  <p class="text-xs text-slate-600 mt-0.5">Sin desplazamientos innecesarios. Recogemos tus muestras en Vegas del Guadiana, Tierra de Barros y toda la región.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-kultiva-cream border border-slate-100">
+                <div class="w-9 h-9 rounded-xl bg-kultiva-leaf text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="flask-round" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-sm text-slate-900">Formulación a Medida</h3>
+                  <p class="text-xs text-slate-600 mt-0.5">Creamos soluciones personalizadas en laboratorio adaptadas a las carencias reales de tu suelo y agua.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-kultiva-cream border border-slate-100">
+                <div class="w-9 h-9 rounded-xl bg-emerald-100 text-kultiva-forest flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="smartphone" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-sm text-slate-900">Plataforma Digital de Resultados</h3>
+                  <p class="text-xs text-slate-600 mt-0.5">Consulta en tiempo real el estado de tu muestra y descarga tu informe agronómico.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <a href="#plataforma" class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-kultiva-forest hover:bg-emerald-900 text-white font-semibold text-sm transition-colors">
+                <i data-lucide="activity" class="w-4 h-4 text-kultiva-lime"></i>
+                <span>Probar Simulador de Trazabilidad</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SERVICIOS DE LABORATORIO Y ASESORAMIENTO ==================== -->
+  <section id="servicios" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-emerald-50 text-kultiva-leaf font-bold text-xs uppercase tracking-wider mb-3">
+          Nuestros Servicios Especializados
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-kultiva-forest tracking-tight">
+          Ciencia aplicada al campo para optimizar cada recurso
+        </h2>
+        <p class="mt-4 text-slate-600 text-base sm:text-lg">
+          En Extremadura, más del 21% de las explotaciones aún fertilizan sin un plan técnico previo. Nuestros análisis eliminan la incertidumbre y reducen costes en fertilizantes y fitosanitarios.
+        </p>
+      </div>
+
+      <!-- Services Grid (6 Cards) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        
+        <!-- Servicio 1 -->
+        <div class="group bg-kultiva-cream hover:bg-white rounded-3xl p-7 border border-slate-200/80 hover:border-kultiva-leaf/40 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-kultiva-forest text-kultiva-lime flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+              <i data-lucide="layers" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-kultiva-forest mb-3">Análisis de Suelos</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-5">
+              Evaluación completa de fertilidad, textura, pH, materia orgánica, conductividad eléctrica y macro/micronutrientes. Incluye protocolos específicos para <strong>agricultura ecológica</strong>.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-200/70 flex items-center justify-between text-xs font-semibold text-kultiva-leaf">
+            <span>Fertilidad & Eco-Certificación</span>
+            <a href="#contacto" class="inline-flex items-center gap-1 hover:underline">Solicitar <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
+          </div>
+        </div>
+
+        <!-- Servicio 2 -->
+        <div class="group bg-kultiva-cream hover:bg-white rounded-3xl p-7 border border-slate-200/80 hover:border-kultiva-leaf/40 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-kultiva-leaf text-white flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+              <i data-lucide="droplets" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-kultiva-forest mb-3">Análisis de Aguas de Riego</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-5">
+              Control físico-químico de aguas de pozo, balsa o comunidad de regantes. Determinamos salinidad, dureza, relación de absorción de sodio (SAR) y aptitud agronómica para evitar obstrucciones y toxicidad.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-200/70 flex items-center justify-between text-xs font-semibold text-kultiva-leaf">
+            <span>Salinidad & Aptitud de Riego</span>
+            <a href="#contacto" class="inline-flex items-center gap-1 hover:underline">Solicitar <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
+          </div>
+        </div>
+
+        <!-- Servicio 3 -->
+        <div class="group bg-kultiva-cream hover:bg-white rounded-3xl p-7 border border-slate-200/80 hover:border-kultiva-leaf/40 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-kultiva-forest text-kultiva-lime flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+              <i data-lucide="biohazard" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-kultiva-forest mb-3">Control Microbiológico y Fitopatología</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-5">
+              Detección temprana en laboratorio de infecciones fúngicas, bacterianas, nematodos y contaminaciones microbiológicas que comprometen el desarrollo radicular y aéreo de la plantación.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-200/70 flex items-center justify-between text-xs font-semibold text-kultiva-leaf">
+            <span>Diagnóstico Patógeno Temprano</span>
+            <a href="#contacto" class="inline-flex items-center gap-1 hover:underline">Solicitar <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
+          </div>
+        </div>
+
+        <!-- Servicio 4 -->
+        <div class="group bg-kultiva-cream hover:bg-white rounded-3xl p-7 border border-slate-200/80 hover:border-kultiva-leaf/40 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-kultiva-leaf text-white flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+              <i data-lucide="sprout" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-kultiva-forest mb-3">Análisis de Cultivos y Productos</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-5">
+              Análisis foliar y de fruto adaptado a los cultivos estratégicos de Extremadura: <strong>hortalizas (tomate, pimiento), frutales de hueso, olivar, cereales y viñedo</strong> para maximizar calidad y calibre.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-200/70 flex items-center justify-between text-xs font-semibold text-kultiva-leaf">
+            <span>Hortalizas, Fruta, Olivar y Cereal</span>
+            <a href="#contacto" class="inline-flex items-center gap-1 hover:underline">Solicitar <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
+          </div>
+        </div>
+
+        <!-- Servicio 5 -->
+        <div class="group bg-kultiva-cream hover:bg-white rounded-3xl p-7 border border-slate-200/80 hover:border-kultiva-leaf/40 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-kultiva-forest text-kultiva-lime flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+              <i data-lucide="test-tubes" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-kultiva-forest mb-3">Formulación de Soluciones Personalizadas</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-5">
+              No nos limitamos a entregar datos: en nuestro laboratorio diseñamos y formulamos enmiendas y soluciones agroecológicas específicas para corregir exactamente el problema detectado en tu parcela.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-200/70 flex items-center justify-between text-xs font-semibold text-kultiva-leaf">
+            <span>Tratamientos a Medida</span>
+            <a href="#contacto" class="inline-flex items-center gap-1 hover:underline">Solicitar <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
+          </div>
+        </div>
+
+        <!-- Servicio 6 -->
+        <div class="group bg-kultiva-cream hover:bg-white rounded-3xl p-7 border border-slate-200/80 hover:border-kultiva-leaf/40 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-kultiva-leaf text-white flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+              <i data-lucide="calendar-check-2" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-kultiva-forest mb-3">Seguimiento Continuado Anual</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-5">
+              Acompañamiento técnico durante las cuatro estaciones. Elaboramos planes de fertilización dinámicos, visitas periódicas a finca y ajustes según la evolución climática y fenológica del cultivo.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-200/70 flex items-center justify-between text-xs font-semibold text-kultiva-leaf">
+            <span>Asesoramiento 365 Días</span>
+            <a href="#contacto" class="inline-flex items-center gap-1 hover:underline">Solicitar <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ¿POR QUÉ ELEGIR KULTIVA? (VENTAJA COMPETITIVA) ==================== -->
+  <section id="diferenciacion" class="py-20 lg:py-28 bg-kultiva-cream border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Column: Narrative & 4 Pillars -->
+        <div class="lg:col-span-7 space-y-8">
+          <div>
+            <span class="inline-block px-4 py-1.5 rounded-full bg-kultiva-lime/30 text-kultiva-forest font-bold text-xs uppercase tracking-wider mb-3">
+              Nuestra Ventaja Competitiva
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-kultiva-forest tracking-tight">
+              Más cerca de tu explotación que cualquier laboratorio tradicional
+            </h2>
+            <p class="mt-4 text-slate-600 text-base leading-relaxed">
+              A diferencia de los laboratorios convencionales donde el agricultor debe recoger y enviar sus propias muestras sin guía previa, en <strong>KULTIVA S.L.</strong> nos desplazamos hasta tu parcela para asegurar una toma de muestras científica y sin errores.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Pilar 1 -->
+            <div class="bg-white p-6 rounded-2xl shadow-card border border-slate-100">
+              <div class="w-11 h-11 rounded-xl bg-kultiva-forest text-kultiva-lime flex items-center justify-center mb-4">
+                <i data-lucide="truck" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg text-kultiva-forest mb-2">Recogida a Domicilio</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Contamos con <strong>vehículo propio rotulado (Renault Kangoo)</strong> equipado para la recogida y transporte refrigerado de muestras en toda Extremadura, garantizando total trazabilidad.
+              </p>
+            </div>
+
+            <!-- Pilar 2 -->
+            <div class="bg-white p-6 rounded-2xl shadow-card border border-slate-100">
+              <div class="w-11 h-11 rounded-xl bg-kultiva-leaf text-white flex items-center justify-center mb-4">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg text-kultiva-forest mb-2">Atención 100% Personalizada</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Adaptamos nuestros protocolos tanto a <strong>agricultores autónomos</strong> como a grandes <strong>explotaciones agrarias y cooperativas</strong> de Badajoz y Cáceres.
+              </p>
+            </div>
+
+            <!-- Pilar 3 -->
+            <div class="bg-white p-6 rounded-2xl shadow-card border border-slate-100">
+              <div class="w-11 h-11 rounded-xl bg-kultiva-leaf text-white flex items-center justify-center mb-4">
+                <i data-lucide="award" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg text-kultiva-forest mb-2">Equipo Multidisciplinar</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Dirección técnica que une ciencia de laboratorio y experiencia real de campo, respaldada por técnicos agrónomos y analistas especializados.
+              </p>
+            </div>
+
+            <!-- Pilar 4 -->
+            <div class="bg-white p-6 rounded-2xl shadow-card border border-slate-100">
+              <div class="w-11 h-11 rounded-xl bg-kultiva-forest text-kultiva-lime flex items-center justify-center mb-4">
+                <i data-lucide="monitor-smartphone" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg text-kultiva-forest mb-2">Plataforma Digital Online</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Sigue cada fase de tu muestra desde el móvil y consulta tus resultados históricos y recomendaciones agronómicas sin esperas.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Equipo Directivo & Unidad Móvil Card -->
+        <div class="lg:col-span-5 space-y-6">
+          
+          <!-- Equipo Fundador Card -->
+          <div class="bg-kultiva-forest text-white rounded-3xl p-7 sm:p-8 shadow-xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-40 h-40 bg-kultiva-lime/10 rounded-full blur-2xl"></div>
+            <span class="text-xs font-bold uppercase tracking-wider text-kultiva-lime">Dirección & Socios Fundadores</span>
+            <h3 class="font-display font-bold text-2xl mt-1 mb-6">Rigor analítico y experiencia agraria</h3>
+
+            <div class="space-y-5">
+              <!-- Elena Paredes Morales -->
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-white/10 border border-white/10">
+                <div class="w-12 h-12 rounded-2xl bg-kultiva-lime text-kultiva-forest font-display font-extrabold text-lg flex items-center justify-center shrink-0">
+                  EP
+                </div>
+                <div>
+                  <h4 class="font-display font-bold text-base text-white">Elena Paredes Morales</h4>
+                  <p class="text-xs font-semibold text-kultiva-lime mt-0.5">Socia Fundadora · Dirección de Laboratorio y Gestión</p>
+                  <p class="text-xs text-emerald-100/85 mt-1.5 leading-relaxed">
+                    Técnico Superior de Laboratorio Clínico y Biomédico. Responsable de control de calidad analítico, protocolos microbiológicos y organización empresarial.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Julio Morales Mellado -->
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-white/10 border border-white/10">
+                <div class="w-12 h-12 rounded-2xl bg-kultiva-leaf text-white font-display font-extrabold text-lg flex items-center justify-center shrink-0">
+                  JM
+                </div>
+                <div>
+                  <h4 class="font-display font-bold text-base text-white">Julio Morales Mellado</h4>
+                  <p class="text-xs font-semibold text-kultiva-lime mt-0.5">Socio · Especialista Sector Agrícola</p>
+                  <p class="text-xs text-emerald-100/85 mt-1.5 leading-relaxed">
+                    Aporta profundo conocimiento práctico y trayectoria en el sector agrícola extremeño, liderando la relación con explotaciones y el asesoramiento en campo.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Unidad Móvil Illustration Card -->
+          <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-card flex items-center gap-5">
+            <div class="w-20 h-20 rounded-2xl bg-emerald-50 border border-emerald-100 flex flex-col items-center justify-center shrink-0 text-kultiva-forest">
+              <!-- Custom SVG Van Icon -->
+              <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="20" width="36" height="22" rx="4" fill="#1B4332"/>
+                <path d="M42 26H51L57 34V42H42V26Z" fill="#40916C"/>
+                <path d="M44 28H50L54 33H44V28Z" fill="#ECFDF5"/>
+                <circle cx="17" cy="44" r="5" fill="#1E293B" stroke="#A3E635" stroke-width="2"/>
+                <circle cx="49" cy="44" r="5" fill="#1E293B" stroke="#A3E635" stroke-width="2"/>
+                <path d="M18 31C21 31 24 28 24 25C21 25 18 28 18 31Z" fill="#A3E635"/>
+                <path d="M24 29C27 29 30 26 30 23C27 23 24 26 24 29Z" fill="#A3E635"/>
+              </svg>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-kultiva-leaf">Logística Propia</span>
+              <h4 class="font-display font-bold text-base text-kultiva-forest">Unidad Móvil Kultiva</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                Flota propia rotulada para recogida directa de muestras en finca con cadena de custodia certificada hasta nuestro laboratorio en Don Benito.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SIMULADOR INTERACTIVO: PLATAFORMA CLIENTES & PRESUPUESTO ==================== -->
+  <section id="plataforma" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Header -->
+      <div class="max-w-3xl mx-auto text-center mb-12">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-emerald-50 text-kultiva-leaf font-bold text-xs uppercase tracking-wider mb-3">
+          Herramientas Digitales Kultiva
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-kultiva-forest tracking-tight">
+          Plataforma de Clientes & Estimador de Análisis
+        </h2>
+        <p class="mt-4 text-slate-600 text-base">
+          Comprueba cómo nuestros clientes consultan sus informes en tiempo real o calcula al instante el presupuesto estimado para tu explotación.
+        </p>
+      </div>
+
+      <!-- Interactive Tabs Switcher -->
+      <div class="flex justify-center mb-10">
+        <div class="inline-flex p-1.5 rounded-2xl bg-kultiva-cream border border-slate-200 shadow-inner">
+          <button id="tab-btn-tracking" onclick="switchPlatformTab('tracking')" class="flex items-center gap-2 px-5 sm:px-7 py-3 rounded-xl text-sm font-bold transition-all bg-kultiva-forest text-white shadow">
+            <i data-lucide="search-check" class="w-4 h-4 text-kultiva-lime"></i>
+            <span>Seguimiento de Muestra</span>
+          </button>
+          <button id="tab-btn-calculator" onclick="switchPlatformTab('calculator')" class="flex items-center gap-2 px-5 sm:px-7 py-3 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-kultiva-forest">
+            <i data-lucide="calculator" class="w-4 h-4"></i>
+            <span>Calculadora de Presupuesto</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: SIMULADOR DE TRAZABILIDAD DE MUESTRAS -->
+      <div id="tab-panel-tracking" class="bg-kultiva-cream rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-soft">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Search & Demo Codes -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-card">
+              <h3 class="font-display font-bold text-lg text-kultiva-forest mb-2">Consulta el estado de tu muestra</h3>
+              <p class="text-xs text-slate-500 mb-4">Introduce tu código de seguimiento o selecciona una muestra de demostración para ver el informe.</p>
+              
+              <form id="sample-search-form" class="space-y-3">
+                <div>
+                  <label for="sample-code-input" class="block text-xs font-bold text-slate-700 mb-1">Código de Muestra</label>
+                  <div class="relative">
+                    <input type="text" id="sample-code-input" value="KLT-2026-084" placeholder="Ej: KLT-2026-084" class="w-full pl-4 pr-10 py-3 rounded-xl border border-slate-300 focus:border-kultiva-leaf focus:ring-2 focus:ring-kultiva-leaf/20 outline-none font-mono text-sm uppercase font-bold text-kultiva-forest" />
+                    <i data-lucide="qr-code" class="w-4 h-4 text-slate-400 absolute right-3.5 top-3.5"></i>
+                  </div>
+                </div>
+                <button type="submit" class="w-full py-3 px-4 rounded-xl bg-kultiva-forest hover:bg-emerald-900 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                  <i data-lucide="search" class="w-4 h-4 text-kultiva-lime"></i>
+                  <span>Consultar Expediente</span>
+                </button>
+              </form>
+
+              <div class="mt-5 pt-4 border-t border-slate-100">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">Ejemplos rápidos de prueba:</p>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="loadSampleDemo('KLT-2026-084')" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-kultiva-forest border border-emerald-200 text-xs font-mono font-bold transition-colors">
+                    KLT-2026-084 (Informe Listo)
+                  </button>
+                  <button type="button" onclick="loadSampleDemo('KLT-2026-091')" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-mono font-bold transition-colors">
+                    KLT-2026-091 (En Laboratorio)
+                  </button>
+                  <button type="button" onclick="loadSampleDemo('KLT-2026-095')" class="px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-xs font-mono font-bold transition-colors">
+                    KLT-2026-095 (Recogida Finca)
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Result Display -->
+          <div class="lg:col-span-7">
+            <div id="sample-result-card" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/70 shadow-card">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- TAB 2: CALCULADORA / ESTIMADOR RÁPIDO DE PRESUPUESTO -->
+      <div id="tab-panel-calculator" class="hidden bg-kultiva-cream rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-soft">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Options -->
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <h3 class="font-display font-bold text-xl text-kultiva-forest">Configura los análisis para tu explotación</h3>
+              <p class="text-sm text-slate-600 mt-1">Selecciona los servicios que necesitas y el número de muestras para obtener una estimación transparente.</p>
+            </div>
+
+            <div class="space-y-3" id="calc-services-list">
+              <!-- Item 1 -->
+              <label class="flex items-center justify-between p-4 rounded-2xl bg-white border border-slate-200 hover:border-kultiva-leaf cursor-pointer transition-all">
+                <div class="flex items-center gap-3.5">
+                  <input type="checkbox" class="calc-service w-5 h-5 rounded text-kultiva-leaf focus:ring-kultiva-leaf" data-name="Análisis Completo de Fertilidad de Suelo" data-price="95" checked onchange="recalculateBudget()">
+                  <div>
+                    <span class="font-bold text-sm text-kultiva-forest block">Análisis Completo de Fertilidad de Suelo</span>
+                    <span class="text-xs text-slate-500">pH, Conductividad, Materia Orgánica, NPK y microelementos</span>
+                  </div>
+                </div>
+                <span class="font-display font-extrabold text-base text-kultiva-forest">95 €</span>
+              </label>
+
+              <!-- Item 2 -->
+              <label class="flex items-center justify-between p-4 rounded-2xl bg-white border border-slate-200 hover:border-kultiva-leaf cursor-pointer transition-all">
+                <div class="flex items-center gap-3.5">
+                  <input type="checkbox" class="calc-service w-5 h-5 rounded text-kultiva-leaf focus:ring-kultiva-leaf" data-name="Análisis de Suelo Agricultura Ecológica" data-price="60" onchange="recalculateBudget()">
+                  <div>
+                    <span class="font-bold text-sm text-kultiva-forest block">Análisis de Suelo Agricultura Ecológica</span>
+                    <span class="text-xs text-slate-500">Parámetros exigidos para certificación ecológica</span>
+                  </div>
+                </div>
+                <span class="font-display font-extrabold text-base text-kultiva-forest">60 €</span>
+              </label>
+
+              <!-- Item 3 -->
+              <label class="flex items-center justify-between p-4 rounded-2xl bg-white border border-slate-200 hover:border-kultiva-leaf cursor-pointer transition-all">
+                <div class="flex items-center gap-3.5">
+                  <input type="checkbox" class="calc-service w-5 h-5 rounded text-kultiva-leaf focus:ring-kultiva-leaf" data-name="Análisis de Agua de Riego (Pozo/Balsa)" data-price="85" onchange="recalculateBudget()">
+                  <div>
+                    <span class="font-bold text-sm text-kultiva-forest block">Análisis de Agua de Riego (Pozo/Balsa)</span>
+                    <span class="text-xs text-slate-500">Salinidad, dureza, cationes/aniones y riesgo de obstrucción</span>
+                  </div>
+                </div>
+                <span class="font-display font-extrabold text-base text-kultiva-forest">85 €</span>
+              </label>
+
+              <!-- Item 4 -->
+              <label class="flex items-center justify-between p-4 rounded-2xl bg-white border border-slate-200 hover:border-kultiva-leaf cursor-pointer transition-all">
+                <div class="flex items-center gap-3.5">
+                  <input type="checkbox" class="calc-service w-5 h-5 rounded text-kultiva-leaf focus:ring-kultiva-leaf" data-name="Control Microbiológico / Fitopatología" data-price="110" onchange="recalculateBudget()">
+                  <div>
+                    <span class="font-bold text-sm text-kultiva-forest block">Control Microbiológico / Fitopatología</span>
+                    <span class="text-xs text-slate-500">Detección de hongos, bacterias y patógenos en suelo o planta</span>
+                  </div>
+                </div>
+                <span class="font-display font-extrabold text-base text-kultiva-forest">110 €</span>
+              </label>
+
+              <!-- Item 5 -->
+              <label class="flex items-center justify-between p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 hover:border-kultiva-leaf cursor-pointer transition-all">
+                <div class="flex items-center gap-3.5">
+                  <input type="checkbox" id="calc-pickup" class="w-5 h-5 rounded text-kultiva-leaf focus:ring-kultiva-leaf" checked onchange="recalculateBudget()">
+                  <div>
+                    <span class="font-bold text-sm text-kultiva-forest block">Recogida de Muestras en Finca (Unidad Móvil)</span>
+                    <span class="text-xs text-kultiva-leaf font-medium">Desplazamiento técnico y toma de muestras certificada (Gratis en pedidos +150€)</span>
+                  </div>
+                </div>
+                <span id="pickup-price-label" class="font-display font-extrabold text-base text-kultiva-forest">25 €</span>
+              </label>
+            </div>
+
+            <!-- Quantity & Plan -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div class="bg-white p-4 rounded-2xl border border-slate-200">
+                <label for="calc-samples-qty" class="block text-xs font-bold text-slate-700 mb-2">Número de Parcelas / Muestras</label>
+                <div class="flex items-center gap-3">
+                  <button type="button" onclick="changeSampleQty(-1)" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-kultiva-forest">-</button>
+                  <input type="number" id="calc-samples-qty" value="1" min="1" max="50" onchange="recalculateBudget()" class="w-16 text-center font-display font-bold text-lg text-kultiva-forest border border-slate-200 rounded-xl py-1">
+                  <button type="button" onclick="changeSampleQty(1)" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-kultiva-forest">+</button>
+                </div>
+              </div>
+
+              <div class="bg-white p-4 rounded-2xl border border-slate-200 flex items-center justify-between">
+                <div>
+                  <span class="font-bold text-sm text-kultiva-forest block">Plan Seguimiento Anual</span>
+                  <span class="text-xs text-slate-500">10% dto. y visitas trimestrales</span>
+                </div>
+                <input type="checkbox" id="calc-annual-plan" class="w-5 h-5 rounded text-kultiva-leaf focus:ring-kultiva-leaf" onchange="recalculateBudget()">
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary Box -->
+          <div class="lg:col-span-5">
+            <div class="bg-kultiva-forest text-white rounded-3xl p-7 shadow-xl space-y-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-kultiva-lime">Resumen Estimado</span>
+                <h4 class="font-display font-bold text-2xl mt-1">Presupuesto Orientativo</h4>
+              </div>
+
+              <div id="calc-breakdown" class="space-y-2.5 text-sm border-y border-white/15 py-4">
+                <!-- Dynamic summary lines -->
+              </div>
+
+              <div class="flex items-baseline justify-between">
+                <div>
+                  <span class="text-xs text-emerald-200 block">Total estimado (IVA no incl.)</span>
+                  <span id="calc-discount-badge" class="hidden text-xs font-bold text-kultiva-lime mt-0.5">Incluye 10% dto. Plan Anual</span>
+                </div>
+                <div class="font-display font-extrabold text-4xl text-kultiva-lime" id="calc-total-price">120 €</div>
+              </div>
+
+              <button type="button" onclick="transferBudgetToContact()" class="w-full py-3.5 px-5 rounded-xl bg-kultiva-lime hover:bg-kultiva-limeHover text-kultiva-forest font-display font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-lg">
+                <span>Solicitar este Presupuesto</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+              <p class="text-[11px] text-emerald-200/80 text-center">
+                Tarifas especiales disponibles para Cooperativas Agrícolas y grandes superficies.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== NUESTRAS INSTALACIONES Y COBERTURA EN EXTREMADURA ==================== -->
+  <section id="instalaciones" class="py-20 lg:py-28 bg-kultiva-cream border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Left: Instalaciones (205 m² en Don Benito) -->
+        <div class="lg:col-span-6 space-y-6">
+          <div>
+            <span class="inline-block px-4 py-1.5 rounded-full bg-emerald-100 text-kultiva-forest font-bold text-xs uppercase tracking-wider mb-3">
+              Sede Central en Don Benito
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-kultiva-forest tracking-tight">
+              Instalaciones diseñadas bajo estricta bioseguridad
+            </h2>
+            <p class="mt-4 text-slate-600 text-base leading-relaxed">
+              Ubicados estratégicamente en el corazón agrícola de Extremadura, en el <strong>Polígono Industrial San Isidro (Calle Herreros, 33, Don Benito)</strong>, contamos con una nave industrial de <strong>205 m²</strong> totalmente adaptada para el análisis agroalimentario.
+            </p>
+          </div>
+
+          <!-- Plano / Distribución de áreas -->
+          <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-card space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 class="font-display font-bold text-base text-kultiva-forest">Distribución Funcional (205 m²)</h3>
+              <span class="text-xs font-semibold text-kultiva-leaf bg-emerald-50 px-3 py-1 rounded-full">CP 06400 · Badajoz</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="p-3.5 rounded-2xl bg-kultiva-cream border border-slate-100 flex items-start gap-3">
+                <i data-lucide="microscope" class="w-5 h-5 text-kultiva-leaf shrink-0 mt-0.5"></i>
+                <div>
+                  <h4 class="font-bold text-sm text-slate-900">Laboratorio Agroalimentario</h4>
+                  <p class="text-xs text-slate-500 mt-0.5">Equipado con microscopía, balanzas de precisión, centrifugación y área físico-química.</p>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-kultiva-cream border border-slate-100 flex items-start gap-3">
+                <i data-lucide="shield-check" class="w-5 h-5 text-kultiva-leaf shrink-0 mt-0.5"></i>
+                <div>
+                  <h4 class="font-bold text-sm text-slate-900">Zona de Transición</h4>
+                  <p class="text-xs text-slate-500 mt-0.5">Control de bioseguridad, desinfección y corredor de seguridad para evitar contaminación cruzada.</p>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-kultiva-cream border border-slate-100 flex items-start gap-3">
+                <i data-lucide="presentation" class="w-5 h-5 text-kultiva-leaf shrink-0 mt-0.5"></i>
+                <div>
+                  <h4 class="font-bold text-sm text-slate-900">Sala de Reuniones</h4>
+                  <p class="text-xs text-slate-500 mt-0.5">Espacio privado para asesoramiento técnico personalizado y entrega de planes de cultivo.</p>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-kultiva-cream border border-slate-100 flex items-start gap-3">
+                <i data-lucide="building-2" class="w-5 h-5 text-kultiva-leaf shrink-0 mt-0.5"></i>
+                <div>
+                  <h4 class="font-bold text-sm text-slate-900">Oficinas & Vestuarios</h4>
+                  <p class="text-xs text-slate-500 mt-0.5">Áreas de Gerencia, Contabilidad y vestuarios diferenciados con aseos para el personal técnico.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Cobertura Regional en Extremadura -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="bg-kultiva-forest text-white rounded-3xl p-7 sm:p-9 shadow-xl relative overflow-hidden">
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-kultiva-lime">Ámbito de Actuación Regional</span>
+                <h3 class="font-display font-bold text-2xl mt-1">Cobertura en toda Extremadura</h3>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-kultiva-lime">
+                <i data-lucide="compass" class="w-6 h-6"></i>
+              </div>
+            </div>
+
+            <p class="text-sm text-emerald-100/90 leading-relaxed mb-6">
+              Extremadura cuenta con <strong>54.798 explotaciones agrícolas</strong> y una renta agraria superior a los 1.430 millones de euros. Desde Don Benito damos cobertura ágil a las dos provincias:
+            </p>
+
+            <!-- Province Stats -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+              <div class="p-4 rounded-2xl bg-white/10 border border-white/15">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-display font-bold text-base text-kultiva-lime">Provincia de Badajoz</span>
+                  <span class="text-xs font-extrabold bg-kultiva-lime text-kultiva-forest px-2 py-0.5 rounded-md">59,82%</span>
+                </div>
+                <p class="text-2xl font-display font-extrabold">32.779 <span class="text-xs font-normal text-emerald-200">explotaciones</span></p>
+                <p class="text-xs text-emerald-100/80 mt-2">Foco prioritario en <strong>Las Vegas del Guadiana</strong> y <strong>Tierra de Barros</strong>.</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white/10 border border-white/15">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-display font-bold text-base text-white">Provincia de Cáceres</span>
+                  <span class="text-xs font-extrabold bg-white/20 text-white px-2 py-0.5 rounded-md">40,18%</span>
+                </div>
+                <p class="text-2xl font-display font-extrabold">22.019 <span class="text-xs font-normal text-emerald-200">explotaciones</span></p>
+                <p class="text-xs text-emerald-100/80 mt-2">Cobertura en zonas frutales del <strong>Norte de Cáceres</strong> y regadíos.</p>
+              </div>
+            </div>
+
+            <!-- Interactive Map / Location Banner -->
+            <div class="p-4 rounded-2xl bg-emerald-950/70 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-start gap-3">
+                <i data-lucide="map-pin" class="w-5 h-5 text-kultiva-lime shrink-0 mt-0.5"></i>
+                <div>
+                  <p class="text-xs font-bold text-white">Calle Herreros, 33 · Pol. Ind. San Isidro</p>
+                  <p class="text-xs text-emerald-200">06400 Don Benito, Badajoz (Extremadura)</p>
+                </div>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Calle+Herreros+33+Poligono+Industrial+San+Isidro+06400+Don+Benito+Badajoz" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-kultiva-lime hover:bg-kultiva-limeHover text-kultiva-forest font-bold text-xs transition-colors shrink-0">
+                <span>Ver en Google Maps</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACTO Y SOLICITUD DE RECOGIDA ==================== -->
+  <section id="contacto" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <!-- Left: Contact Info -->
+        <div class="lg:col-span-5 space-y-8">
+          <div>
+            <span class="inline-block px-4 py-1.5 rounded-full bg-emerald-50 text-kultiva-leaf font-bold text-xs uppercase tracking-wider mb-3">
+              Contacto Directo
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-kultiva-forest tracking-tight">
+              Solicita la recogida de muestras en tu finca
+            </h2>
+            <p class="mt-4 text-slate-600 text-base leading-relaxed">
+              Nuestro equipo técnico coordinará contigo el día y la hora para acudir con nuestra unidad móvil a tu explotación agraria o atenderte en nuestro laboratorio de Don Benito.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Dirección -->
+            <div class="flex items-start gap-4 p-4 rounded-2xl bg-kultiva-cream border border-slate-200/70">
+              <div class="w-11 h-11 rounded-xl bg-kultiva-forest text-kultiva-lime flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm text-kultiva-forest">Dirección del Laboratorio</h3>
+                <p class="text-sm text-slate-600 mt-0.5">Calle Herreros, 33. Polígono Industrial San Isidro<br>06400 Don Benito (Badajoz)</p>
+              </div>
+            </div>
+
+            <!-- Teléfono -->
+            <a href="tel:+34622889513" class="flex items-start gap-4 p-4 rounded-2xl bg-kultiva-cream hover:bg-emerald-50/60 border border-slate-200/70 transition-colors">
+              <div class="w-11 h-11 rounded-xl bg-kultiva-leaf text-white flex items-center justify-center shrink-0">
+                <i data-lucide="phone" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm text-kultiva-forest">Teléfono de Atención Agrícola</h3>
+                <p class="text-base font-display font-bold text-slate-900 mt-0.5">622 88 95 13</p>
+                <span class="text-xs text-kultiva-leaf font-medium">Llamadas y WhatsApp · Lunes a Viernes</span>
+              </div>
+            </a>
+
+            <!-- Email -->
+            <a href="mailto:kultivasoluciones@gmail.com" class="flex items-start gap-4 p-4 rounded-2xl bg-kultiva-cream hover:bg-emerald-50/60 border border-slate-200/70 transition-colors">
+              <div class="w-11 h-11 rounded-xl bg-kultiva-forest text-kultiva-lime flex items-center justify-center shrink-0">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm text-kultiva-forest">Correo Electrónico</h3>
+                <p class="text-sm font-semibold text-slate-900 mt-0.5">kultivasoluciones@gmail.com</p>
+                <span class="text-xs text-slate-500">Respuesta en menos de 24 horas laborables</span>
+              </div>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://instagram.com/kultivasoluciones" target="_blank" rel="noopener noreferrer" class="flex items-start gap-4 p-4 rounded-2xl bg-kultiva-cream hover:bg-emerald-50/60 border border-slate-200/70 transition-colors">
+              <div class="w-11 h-11 rounded-xl bg-kultiva-leaf text-white flex items-center justify-center shrink-0">
+                <i data-lucide="instagram" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm text-kultiva-forest">Redes Sociales</h3>
+                <p class="text-sm font-semibold text-slate-900 mt-0.5">@kultivasoluciones</p>
+                <span class="text-xs text-slate-500">Consejos agroecológicos y casos de éxito en campo</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Request Form -->
+        <div class="lg:col-span-7">
+          <div class="bg-kultiva-cream rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-soft">
+            <h3 class="font-display font-bold text-2xl text-kultiva-forest mb-2">Formulario de Solicitud</h3>
+            <p class="text-sm text-slate-600 mb-6">Completa los datos de tu explotación para programar una recogida o recibir asesoramiento sin compromiso.</p>
+
+            <form id="contact-form" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="form-name" class="block text-xs font-bold text-slate-700 mb-1.5">Nombre y Apellidos / Explotación *</label>
+                  <input type="text" id="form-name" required placeholder="Ej: Finca Las Vegas / Juan García" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-kultiva-leaf focus:ring-2 focus:ring-kultiva-leaf/20 outline-none text-sm" />
+                </div>
+                <div>
+                  <label for="form-client-type" class="block text-xs font-bold text-slate-700 mb-1.5">Perfil del Cliente *</label>
+                  <select id="form-client-type" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-kultiva-leaf focus:ring-2 focus:ring-kultiva-leaf/20 outline-none text-sm">
+                    <option value="Agricultor Autónomo">Agricultor Autónomo</option>
+                    <option value="Empresa / Explotación Agrícola">Empresa / Explotación Agrícola</option>
+                    <option value="Cooperativa Agrícola">Cooperativa Agrícola</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="form-crop" class="block text-xs font-bold text-slate-700 mb-1.5">Tipo de Cultivo Principal *</label>
+                  <select id="form-crop" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-kultiva-leaf focus:ring-2 focus:ring-kultiva-leaf/20 outline-none text-sm">
+                    <option value="Hortalizas (Tomate, Pimiento, etc.)">Hortalizas (Tomate, Pimiento, etc.)</option>
+                    <option value="Frutales (Hueso, Pepita, Cítricos)">Frutales (Hueso, Pepita, Cítricos)</option>
+                    <option value="Olivar / Aceite de Oliva">Olivar / Aceite de Oliva</option>
+                    <option value="Cereales y Plantas Industriales">Cereales y Plantas Industriales</option>
+                    <option value="Viñedo">Viñedo</option>
+                    <option value="Agricultura Ecológica / Otros">Agricultura Ecológica / Otros</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="form-location" class="block text-xs font-bold text-slate-700 mb-1.5">Localidad / Comarca en Extremadura *</label>
+                  <input type="text" id="form-location" required placeholder="Ej: Don Benito, Villanueva, Almendralejo..." class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-kultiva-leaf focus:ring-2 focus:ring-kultiva-leaf/20 outline-none text-sm" />
+                </div>
+              </div>
+
+              <div>
+                <label for="form-service" class="block text-xs font-bold text-slate-700 mb-1.5">Servicio Necesario *</label>
+                <select id="form-service" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-kultiva-leaf focus:ring-2 focus:ring-kultiva-leaf/20 outline-none text-sm">
+                  <option value="Recogida en finca + Análisis de Suelo">Recogida en finca + Análisis de Suelo</option>
+                  <option value="Análisis de Agua de Riego">Análisis de Agua de Riego</option>
+                  <option value="Control Microbiológico y Fitopatología">Control Microbiológico y Fitopatología</option>
+                  <option value="Análisis Foliar / Producto Agrícola">Análisis Foliar / Producto Agrícola</option>
+                  <option value="Formulación Personalizada + Seguimiento Anual">Formulación Personalizada + Seguimiento Anual</option>
+                  <option value="Presupuesto Personalizado (Calculadora)">Presupuesto Personalizado (Calculadora)</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="form-phone" class="block text-xs font-bold text-slate-700 mb-1.5">Teléfono de Contacto *</label>
+                  <input type="tel" id="form-phone" required placeholder="Ej: 600 00 00 00" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-kultiva-leaf focus:ring-2 focus:ring-kultiva-leaf/20 outline-none text-sm" />
+                </div>
+                <div>
+                  <label for="form-email" class="block text-xs font-bold text-slate-700 mb-1.5">Correo Electrónico</label>
+                  <input type="email" id="form-email" placeholder="tuemail@ejemplo.com" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-kultiva-leaf focus:ring-2 focus:ring-kultiva-leaf/20 outline-none text-sm" />
+                </div>
+              </div>
+
+              <div>
+                <label for="form-notes" class="block text-xs font-bold text-slate-700 mb-1.5">Observaciones o detalles de la parcela</label>
+                <textarea id="form-notes" rows="3" placeholder="Indícanos superficie aproximada, síntomas observados en el cultivo o disponibilidad horaria..." class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-kultiva-leaf focus:ring-2 focus:ring-kultiva-leaf/20 outline-none text-sm"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-kultiva-forest hover:bg-emerald-900 text-white font-display font-bold text-base shadow-lg transition-all flex items-center justify-center gap-2.5">
+                <i data-lucide="send" class="w-5 h-5 text-kultiva-lime"></i>
+                <span>Enviar Solicitud a KULTIVA S.L.</span>
+              </button>
+            </form>
+
+            <!-- Confirmation Message Box (Replaces alert) -->
+            <div id="form-confirmation" class="hidden mt-6 p-5 rounded-2xl bg-emerald-50 border border-emerald-300 text-kultiva-forest">
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-kultiva-leaf text-white flex items-center justify-center shrink-0">
+                  <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h4 class="font-display font-bold text-base">¡Solicitud registrada correctamente!</h4>
+                  <p id="form-confirmation-text" class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed"></p>
+                  <button type="button" onclick="resetContactForm()" class="mt-3 text-xs font-bold text-kultiva-leaf hover:underline">
+                    Realizar otra consulta
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-kultiva-forest text-white pt-16 pb-10 border-t border-emerald-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/15">
+        
+        <!-- Brand Column -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+              <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 42C12 49.732 20.9543 56 32 56C43.0457 56 52 49.732 52 42" stroke="#A3E635" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M18 39C18 44.5228 24.268 49 32 49C39.732 49 46 44.5228 46 39" stroke="#40916C" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M32 37V18" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M32 27C25 27 19 22 19 15C26 15 32 20 32 27Z" fill="#A3E635"/>
+                <path d="M32 22C39 22 45 17 45 10C38 10 32 15 32 22Z" fill="#40916C"/>
+              </svg>
+            </div>
+            <div>
+              <span class="font-display font-extrabold text-xl tracking-tight text-white block leading-none">KULTIVA S.L.</span>
+              <span class="text-[11px] text-kultiva-lime font-medium block mt-0.5">Soluciones Agroecológicas</span>
+            </div>
+          </div>
+          <p class="text-xs text-emerald-100/80 leading-relaxed">
+            <em>"Analizamos tu tierra, aseguramos tu futuro."</em><br>
+            Laboratorio de análisis agrícola, recogida de muestras en explotación y asesoramiento técnico integral en Extremadura.
+          </p>
+        </div>
+
+        <!-- Enlaces Rápidos -->
+        <div>
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-kultiva-lime mb-4">Navegación</h4>
+          <ul class="space-y-2.5 text-sm text-emerald-100/85">
+            <li><a href="#inicio" class="hover:text-kultiva-lime transition-colors">Inicio</a></li>
+            <li><a href="#servicios" class="hover:text-kultiva-lime transition-colors">Servicios de Laboratorio</a></li>
+            <li><a href="#diferenciacion" class="hover:text-kultiva-lime transition-colors">Ventaja Competitiva</a></li>
+            <li><a href="#plataforma" class="hover:text-kultiva-lime transition-colors">Plataforma Clientes</a></li>
+            <li><a href="#instalaciones" class="hover:text-kultiva-lime transition-colors">Instalaciones en Don Benito</a></li>
+          </ul>
+        </div>
+
+        <!-- Servicios -->
+        <div>
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-kultiva-lime mb-4">Áreas Analíticas</h4>
+          <ul class="space-y-2.5 text-sm text-emerald-100/85">
+            <li>Análisis de Suelos y Fertilidad</li>
+            <li>Aguas de Riego y Salinidad</li>
+            <li>Fitopatología y Microbiología</li>
+            <li>Formulación a Medida</li>
+            <li>Planes de Fertilización Anual</li>
+          </ul>
+        </div>
+
+        <!-- Contacto -->
+        <div>
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-kultiva-lime mb-4">Contacto</h4>
+          <ul class="space-y-2.5 text-xs text-emerald-100/90">
+            <li class="flex items-start gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-kultiva-lime shrink-0 mt-0.5"></i>
+              <span>C/ Herreros, 33. Pol. Ind. San Isidro, 06400 Don Benito (Badajoz)</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="phone" class="w-4 h-4 text-kultiva-lime shrink-0"></i>
+              <span>622 88 95 13</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="mail" class="w-4 h-4 text-kultiva-lime shrink-0"></i>
+              <span>kultivasoluciones@gmail.com</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="instagram" class="w-4 h-4 text-kultiva-lime shrink-0"></i>
+              <span>@kultivasoluciones</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright & Project Attribution -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-emerald-200/75">
+        <p>© 2026 KULTIVA S.L. · Soluciones Agroecológicas y Asesoramiento Agrícola. Todos los derechos reservados.</p>
+        <p class="text-center sm:text-right">
+          Proyecto Empresarial desarrollado por <strong class="text-white">Elena Paredes Morales</strong> y <strong class="text-white">Julio Morales Mellado</strong> · Extremadura
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // ==================== PLATFORM TABS SWITCHER ====================
+    function switchPlatformTab(tabName) {
+      const btnTracking = document.getElementById('tab-btn-tracking');
+      const btnCalculator = document.getElementById('tab-btn-calculator');
+      const panelTracking = document.getElementById('tab-panel-tracking');
+      const panelCalculator = document.getElementById('tab-panel-calculator');
+
+      if (tabName === 'tracking') {
+        btnTracking.className = 'flex items-center gap-2 px-5 sm:px-7 py-3 rounded-xl text-sm font-bold transition-all bg-kultiva-forest text-white shadow';
+        btnCalculator.className = 'flex items-center gap-2 px-5 sm:px-7 py-3 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-kultiva-forest';
+        panelTracking.classList.remove('hidden');
+        panelCalculator.classList.add('hidden');
+      } else {
+        btnCalculator.className = 'flex items-center gap-2 px-5 sm:px-7 py-3 rounded-xl text-sm font-bold transition-all bg-kultiva-forest text-white shadow';
+        btnTracking.className = 'flex items-center gap-2 px-5 sm:px-7 py-3 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-kultiva-forest';
+        panelCalculator.classList.remove('hidden');
+        panelTracking.classList.add('hidden');
+      }
+    }
+
+    // ==================== SAMPLE TRACKING SIMULATOR ====================
+    const sampleDatabase = {
+      'KLT-2026-084': {
+        code: 'KLT-2026-084',
+        client: 'Explotación Agrícola Vegas Altas',
+        location: 'Don Benito (Badajoz)',
+        crop: 'Tomate de Industria',
+        type: 'Análisis Completo de Suelo + Agua de Riego',
+        step: 3,
+        statusLabel: 'Informe Disponible',
+        statusColor: 'bg-emerald-100 text-kultiva-forest border-emerald-300',
+        datePickup: '12/05/2026 - 09:30h (Unidad Móvil Kangoo)',
+        dateLab: '13/05/2026 - Análisis Físico-Químico completado',
+        dateReport: '15/05/2026 - Validado por Dirección de Laboratorio',
+        metrics: [
+          { label: 'pH del Suelo', value: '6,8', status: 'Óptimo', color: 'text-kultiva-leaf' },
+          { label: 'Materia Orgánica', value: '1,45 %', status: 'Bajo · Corregir', color: 'text-amber-600' },
+          { label: 'Conductividad (CE)', value: '0,82 dS/m', status: 'Sin salinidad', color: 'text-kultiva-leaf' },
+          { label: 'Fósforo Asimilable', value: '18 ppm', status: 'Medio', color: 'text-slate-700' }
+        ],
+        recommendation: 'Se recomienda aportar enmienda húmica orgánica personalizada Kultiva-Humic (350 kg/ha) antes de floración y ajustar fertirrigación potásica para maximizar grados Brix.'
+      },
+      'KLT-2026-091': {
+        code: 'KLT-2026-091',
+        client: 'Cooperativa San Isidro Tierra de Barros',
+        location: 'Almendralejo (Badajoz)',
+        crop: 'Olivar Superintensivo y Viñedo',
+        type: 'Control Microbiológico y Fitopatología',
+        step: 2,
+        statusLabel: 'En Análisis en Laboratorio',
+        statusColor: 'bg-amber-100 text-amber-900 border-amber-300',
+        datePickup: '14/05/2026 - 11:15h (Recogida en Parcela 14)',
+        dateLab: 'En curso · Cultivo microbiológico en incubación (48h)',
+        dateReport: 'Estimado: Mañana antes de las 14:00h',
+        metrics: [
+          { label: 'Humedad de Muestra', value: '14,2 %', status: 'Registrado', color: 'text-kultiva-leaf' },
+          { label: 'pH Extracto', value: '7,4', status: 'Registrado', color: 'text-kultiva-leaf' },
+          { label: 'Aislamiento Fúngico', value: 'En proceso', status: 'Incubando', color: 'text-amber-600' },
+          { label: 'Recuento Bacteriano', value: 'En proceso', status: 'Incubando', color: 'text-amber-600' }
+        ],
+        recommendation: 'Muestra procesándose actualmente en el Laboratorio Agroalimentario de Don Benito. Recibirás una notificación automática en cuanto se valide el diagnóstico.'
+      },
+      'KLT-2026-095': {
+        code: 'KLT-2026-095',
+        client: 'Frutales del Jerte y La Vera S.C.',
+        location: 'Plasencia (Cáceres)',
+        crop: 'Cerezos y Frutal de Hueso',
+        type: 'Análisis Foliar + Fertilidad de Suelo',
+        step: 1,
+        statusLabel: 'Recogida en Finca Completada',
+        statusColor: 'bg-sky-100 text-sky-900 border-sky-300',
+        datePickup: 'Hoy - 08:45h (Unidad Móvil en ruta Cáceres -> Don Benito)',
+        dateLab: 'Pendiente de recepción en Zona de Transición',
+        dateReport: 'Estimado: 72 horas laborables',
+        metrics: [
+          { label: 'Cadena de Custodia', value: 'Verificada', status: 'Precinto #954', color: 'text-kultiva-leaf' },
+          { label: 'Temperatura Transporte', value: '4,5 °C', status: 'Óptima', color: 'text-kultiva-leaf' },
+          { label: 'Nº Submuestras', value: '6 puntos', status: 'Homogeneizada', color: 'text-slate-700' },
+          { label: 'Estado', value: 'En tránsito', status: 'Hacia Lab', color: 'text-sky-700' }
+        ],
+        recommendation: 'Tu muestra viaja refrigerada hacia nuestras instalaciones en Pol. Ind. San Isidro (Don Benito) con trazabilidad garantizada.'
+      }
+    };
+
+    function renderSampleResult(codeInput) {
+      const cleanCode = codeInput.trim().toUpperCase();
+      const container = document.getElementById('sample-result-card');
+      const data = sampleDatabase[cleanCode];
+
+      if (!data) {
+        container.innerHTML = `
+          <div class="text-center py-8 space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mx-auto">
+              <i data-lucide="alert-circle" class="w-6 h-6"></i>
+            </div>
+            <h4 class="font-display font-bold text-lg text-kultiva-forest">Código no encontrado en la demo</h4>
+            <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
+              No hemos encontrado el expediente <strong>"${cleanCode}"</strong>. Prueba con uno de los códigos de demostración: <strong>KLT-2026-084</strong>, <strong>KLT-2026-091</strong> o <strong>KLT-2026-095</strong>.
+            </p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      // Progress bar steps
+      const step1Done = data.step >= 1;
+      const step2Done = data.step >= 2;
+      const step3Done = data.step >= 3;
+
+      const metricsHtml = data.metrics.map(m => `
+        <div class="p-3 rounded-xl bg-kultiva-cream border border-slate-200/70">
+          <span class="text-[11px] text-slate-500 block">${m.label}</span>
+          <span class="font-display font-extrabold text-base text-kultiva-forest block mt-0.5">${m.value}</span>
+          <span class="text-[11px] font-bold ${m.color}">${m.status}</span>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-kultiva-forest text-kultiva-lime">${data.code}</span>
+              <span class="text-xs font-semibold text-slate-500">${data.location}</span>
+            </div>
+            <h4 class="font-display font-bold text-lg text-kultiva-forest mt-2">${data.client}</h4>
+            <p class="text-xs text-slate-600">${data.type} · <strong>${data.crop}</strong></p>
+          </div>
+          <span class="px-3 py-1.5 rounded-full border text-xs font-bold ${data.statusColor}">
+            ${data.statusLabel}
+          </span>
+        </div>
+
+        <!-- 3-Step Visual Timeline -->
+        <div class="py-5">
+          <div class="grid grid-cols-3 gap-2 text-center relative">
+            <div class="p-2.5 rounded-xl ${step1Done ? 'bg-emerald-50 border border-emerald-200' : 'bg-slate-50 border border-slate-200'}">
+              <div class="w-7 h-7 rounded-full mx-auto flex items-center justify-center text-xs font-bold ${step1Done ? 'bg-kultiva-forest text-kultiva-lime' : 'bg-slate-300 text-white'}">1</div>
+              <p class="text-xs font-bold text-kultiva-forest mt-1.5">Recogida Finca</p>
+              <p class="text-[10px] text-slate-500 mt-0.5 line-clamp-1">${data.datePickup.split('-')[0]}</p>
+            </div>
+            <div class="p-2.5 rounded-xl ${step2Done ? 'bg-emerald-50 border border-emerald-200' : 'bg-slate-50 border border-slate-200'}">
+              <div class="w-7 h-7 rounded-full mx-auto flex items-center justify-center text-xs font-bold ${step2Done ? 'bg-kultiva-forest text-kultiva-lime' : 'bg-slate-300 text-white'}">2</div>
+              <p class="text-xs font-bold text-kultiva-forest mt-1.5">En Laboratorio</p>
+              <p class="text-[10px] text-slate-500 mt-0.5 line-clamp-1">Análisis técnico</p>
+            </div>
+            <div class="p-2.5 rounded-xl ${step3Done ? 'bg-emerald-50 border border-emerald-200' : 'bg-slate-50 border border-slate-200'}">
+              <div class="w-7 h-7 rounded-full mx-auto flex items-center justify-center text-xs font-bold ${step3Done ? 'bg-kultiva-forest text-kultiva-lime' : 'bg-slate-300 text-white'}">3</div>
+              <p class="text-xs font-bold text-kultiva-forest mt-1.5">Informe Listo</p>
+              <p class="text-[10px] text-slate-500 mt-0.5 line-clamp-1">Plan a medida</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metrics Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+          ${metricsHtml}
+        </div>
+
+        <!-- Agronomic Recommendation Box -->
+        <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200">
+          <div class="flex items-start gap-3">
+            <i data-lucide="file-check-2" class="w-5 h-5 text-kultiva-leaf shrink-0 mt-0.5"></i>
+            <div>
+              <h5 class="font-bold text-xs uppercase tracking-wider text-kultiva-forest">Diagnóstico y Recomendación Técnica</h5>
+              <p class="text-xs text-slate-700 mt-1 leading-relaxed">${data.recommendation}</p>
+            </div>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function loadSampleDemo(code) {
+      document.getElementById('sample-code-input').value = code;
+      renderSampleResult(code);
+    }
+
+    document.getElementById('sample-search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('sample-code-input').value;
+      renderSampleResult(val);
+    });
+
+    // Load initial demo sample on page load
+    renderSampleResult('KLT-2026-084');
+
+    // ==================== BUDGET CALCULATOR ====================
+    function changeSampleQty(delta) {
+      const input = document.getElementById('calc-samples-qty');
+      let current = parseInt(input.value, 10) || 1;
+      current = Math.max(1, Math.min(50, current + delta));
+      input.value = current;
+      recalculateBudget();
+    }
+
+    function recalculateBudget() {
+      const checkboxes = document.querySelectorAll('.calc-service');
+      const qty = Math.max(1, parseInt(document.getElementById('calc-samples-qty').value, 10) || 1);
+      const hasPickup = document.getElementById('calc-pickup').checked;
+      const isAnnual = document.getElementById('calc-annual-plan').checked;
+
+      let subtotalPerSample = 0;
+      let linesHtml = '';
+
+      checkboxes.forEach(cb => {
+        if (cb.checked) {
+          const price = parseFloat(cb.dataset.price);
+          const name = cb.dataset.name;
+          subtotalPerSample += price;
+          linesHtml += `
+            <div class="flex justify-between gap-2 text-emerald-100">
+              <span class="truncate">${name} (x${qty})</span>
+              <span class="font-bold text-white shrink-0">${(price * qty).toFixed(0)} €</span>
+            </div>
+          `;
+        }
+      });
+
+      if (subtotalPerSample === 0) {
+        linesHtml = `<p class="text-xs text-emerald-200 italic">Selecciona al menos un análisis para calcular el presupuesto.</p>`;
+      }
+
+      let servicesTotal = subtotalPerSample * qty;
+
+      // Pickup fee logic: 25€ if servicesTotal < 150€, FREE if >= 150€
+      let pickupFee = 0;
+      const pickupLabel = document.getElementById('pickup-price-label');
+      if (hasPickup) {
+        if (servicesTotal >= 150) {
+          pickupFee = 0;
+          pickupLabel.textContent = 'GRATIS';
+          pickupLabel.classList.add('text-kultiva-leaf');
+          linesHtml += `
+            <div class="flex justify-between gap-2 text-kultiva-lime font-semibold">
+              <span>Recogida Unidad Móvil en Finca</span>
+              <span>0 € (Bonificada)</span>
+            </div>
+          `;
+        } else {
+          pickupFee = 25;
+          pickupLabel.textContent = '25 €';
+          pickupLabel.classList.remove('text-kultiva-leaf');
+          linesHtml += `
+            <div class="flex justify-between gap-2 text-emerald-100">
+              <span>Recogida Unidad Móvil en Finca</span>
+              <span class="font-bold text-white">25 €</span>
+            </div>
+          `;
+        }
+      } else {
+        pickupLabel.textContent = '25 €';
+      }
+
+      let total = servicesTotal + pickupFee;
+      const discountBadge = document.getElementById('calc-discount-badge');
+
+      if (isAnnual && total > 0) {
+        total = total * 0.9;
+        discountBadge.classList.remove('hidden');
+      } else {
+        discountBadge.classList.add('hidden');
+      }
+
+      document.getElementById('calc-breakdown').innerHTML = linesHtml;
+      document.getElementById('calc-total-price').textContent = `${Math.round(total)} €`;
+    }
+
+    function transferBudgetToContact() {
+      const checkboxes = document.querySelectorAll('.calc-service:checked');
+      const qty = document.getElementById('calc-samples-qty').value;
+      const total = document.getElementById('calc-total-price').textContent;
+      const selectedNames = Array.from(checkboxes).map(c => c.dataset.name).join(', ');
+
+      const serviceSelect = document.getElementById('form-service');
+      serviceSelect.value = 'Presupuesto Personalizado (Calculadora)';
+
+      const notesArea = document.getElementById('form-notes');
+      notesArea.value = `Presupuesto estimado desde la web (${total} para ${qty} muestra/s): ${selectedNames || 'Consulta general'}.`;
+
+      document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Initialize calculator on load
+    recalculateBudget();
+
+    // ==================== CONTACT FORM SUBMISSION ====================
+    const contactForm = document.getElementById('contact-form');
+    const formConfirmation = document.getElementById('form-confirmation');
+    const formConfirmationText = document.getElementById('form-confirmation-text');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('form-name').value.trim();
+      const location = document.getElementById('form-location').value.trim();
+      const service = document.getElementById('form-service').value;
+      const phone = document.getElementById('form-phone').value.trim();
+
+      formConfirmationText.innerHTML = `
+        Gracias, <strong>${name}</strong>. Hemos recibido tu solicitud de <strong>${service}</strong> para tu explotación en <strong>${location}</strong>. Nuestro equipo técnico de Don Benito se pondrá en contacto contigo al <strong>${phone}</strong> en menos de 24 horas para coordinar la visita o recogida de muestras.
+      `;
+
+      contactForm.classList.add('hidden');
+      formConfirmation.classList.remove('hidden');
+      lucide.createIcons();
+    });
+
+    function resetContactForm() {
+      contactForm.reset();
+      formConfirmation.classList.add('hidden');
+      contactForm.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
